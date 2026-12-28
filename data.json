@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "印尼锡 → 国内 发运与到港监控",
-    "asof": "2026-12-28 10:05",
+    "asof": "2026-12-28 10:07",
     "online_url": "https://amiya866.github.io/tin-import-monitor/",
     "schedule_desc": "每日 09:40、15:40 自动巡检（Windows 任务 TinImportMonitorDaily）",
     "initialized": true
@@ -39157,6 +39157,14 @@
   ],
   "run_log": [
     {
+      "time": "2026-12-28 10:05:42",
+      "social_date": "2026-12-25",
+      "reminded": false,
+      "reasons_n": 0,
+      "deployed": true,
+      "remind_msg": "未触发"
+    },
+    {
       "time": "2026-12-28 10:05:19",
       "social_date": "2026-12-25",
       "reminded": false,
@@ -39198,9 +39206,9 @@
     }
   ],
   "status": {
-    "last_check": "2026-12-28 10:05:42",
-    "last_deploy": "2026-12-28 10:05 commit 4ea6dc549b 成功",
-    "last_remind": "12-28 10:05 无新触发信号",
+    "last_check": "2026-12-28 10:07:25",
+    "last_deploy": "2026-12-28 10:05 commit 5a21a4463b 成功",
+    "last_remind": "12-28 10:07 无新触发信号",
     "source_freshness": {
       "social": {
         "label": "Mysteel 社库（周频）",
@@ -39226,15 +39234,15 @@
       "monthly_idn": {
         "label": "自印尼进口（海关月频）",
         "date": "2026-11",
-        "age": 1,
-        "level": "yellow",
+        "age": 0,
+        "level": "green",
         "unit": "月"
       },
       "idn_export": {
         "label": "印尼出口总量（印尼月频）",
         "date": "2026-10",
-        "age": 2,
-        "level": "red",
+        "age": 1,
+        "level": "yellow",
         "unit": "月"
       }
     }
