@@ -275,7 +275,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261228102629"></script>
+<script src="data.js?v=20261228102956"></script>
 <script>
 const D = window.TIN_DATA;
 const LS_KEY = "tin_import_monitor_local_v1";
@@ -599,7 +599,7 @@ function renderLogistics(){
     return `<div class="log-row">
       <div><b>${esc(v.name)}</b><div style="font-size:11px;color:var(--muted)">${esc(v.tag||"")}</div><div style="font-size:11px;color:var(--ink2);margin-top:2px">IMO ${esc(v.imo)}</div></div>
       <div><div class="steps">${steps}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:5px"><span class="badge ${v.stage==='在途驶往国内'?'b-blue':(v.stage==='印尼港装货/停泊'?'b-gold':(v.stage==='已到国内港'?'b-green':'b-grey'))}">${esc(v.stage||"")}</span> 状态：${esc(v.status||"-")}${v.stage==='赴印尼装货在途'?' <span style="color:var(--teal)">（去印尼装货的前置船，非到港船）</span>':''}</div></div>
-      <div style="font-size:12px"><b>下一节点：${esc(v.dest||"—")}</b><div style="color:var(--ink2);margin-top:2px">预计到达：<b style="color:var(--blue)">${esc(v.eta_text||"—")}</b></div><div style="font-size:11px;color:var(--muted)">AIS时间 ${esc(v.pos_time||"-")}</div></div>
+      <div style="font-size:12px"><b>下一节点：${esc(v.dest||"—")}</b><div style="color:var(--ink2);margin-top:2px">预计到达：<b style="color:var(--blue)">${esc(v.eta_text||"—")}</b></div><div style="font-size:11px;color:var(--muted)">AIS时间 ${esc((v.pos_time||"").slice(0,16)||"-")}</div></div>
     </div>`;
   }).join("");
 

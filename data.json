@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "印尼锡 → 国内 发运与到港监控",
-    "asof": "2026-12-28 10:26",
+    "asof": "2026-12-28 10:29",
     "online_url": "https://amiya866.github.io/tin-import-monitor/",
     "schedule_desc": "每 2 天自动全量更新一次（09:40，Windows 任务 TinImportMonitorDaily）",
     "initialized": true
@@ -42489,6 +42489,14 @@
   ],
   "run_log": [
     {
+      "time": "2026-12-28 10:26:21",
+      "social_date": "2026-12-25",
+      "reminded": true,
+      "reasons_n": 1,
+      "deployed": true,
+      "remind_msg": "本机弹窗已发"
+    },
+    {
       "time": "2026-12-28 10:24:13",
       "social_date": "2026-12-25",
       "reminded": true,
@@ -42555,7 +42563,7 @@
   ],
   "status": {
     "last_check": "2026-12-28 10:26:21",
-    "last_deploy": "2026-12-28 10:24 commit aea5046071 成功",
+    "last_deploy": "2026-12-28 10:26 commit b88a9f211a 成功",
     "last_remind": "2026-12-28 10:26 本机弹窗已发",
     "source_freshness": {
       "social": {
