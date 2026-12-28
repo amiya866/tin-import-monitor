@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "印尼锡 → 国内 发运与到港监控",
-    "asof": "2026-12-28 10:00",
+    "asof": "2026-12-28 10:01",
     "online_url": "https://amiya866.github.io/tin-import-monitor/",
     "schedule_desc": "每日 09:40、15:40 自动巡检（Windows 任务 TinImportMonitorDaily）",
     "initialized": true
@@ -39098,8 +39098,8 @@
   },
   "seen_news_urls": [],
   "notified_eta_keys": [
-    "9308405:2026-12-29 18:00",
     "9629093:2026-12-28 18:00",
+    "9308405:2026-12-29 18:00",
     "1138658:2026-12-29 11:00"
   ],
   "last_notified": {
@@ -39117,6 +39117,14 @@
   ],
   "run_log": [
     {
+      "time": "2026-12-28 10:00:50",
+      "social_date": "2026-12-25",
+      "reminded": true,
+      "reasons_n": 3,
+      "deployed": true,
+      "remind_msg": "本机弹窗已发"
+    },
+    {
       "time": "2026-12-28 09:59:27",
       "social_date": "2026-12-25",
       "reminded": false,
@@ -39126,9 +39134,9 @@
     }
   ],
   "status": {
-    "last_check": "2026-12-28 10:00:50",
-    "last_deploy": "2026-12-28 09:59 commit 89b7aa7d14 成功",
-    "last_remind": "2026-12-28 10:00 本机弹窗已发",
+    "last_check": "2026-12-28 10:01:45",
+    "last_deploy": "2026-12-28 10:00 commit 9834de5584 成功",
+    "last_remind": "12-28 10:01 无新触发信号",
     "source_freshness": {
       "social": {
         "label": "Mysteel 社库（周频）",
