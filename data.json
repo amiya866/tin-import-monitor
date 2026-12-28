@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "印尼锡 → 国内 发运与到港监控",
-    "asof": "2026-12-28 10:24",
+    "asof": "2026-12-28 10:26",
     "online_url": "https://amiya866.github.io/tin-import-monitor/",
     "schedule_desc": "每 2 天自动全量更新一次（09:40，Windows 任务 TinImportMonitorDaily）",
     "initialized": true
@@ -35476,7 +35476,7 @@
       "dom_est": 329415.0,
       "cost_est": 321708.0,
       "date": "2026-12-28",
-      "time": "12-28 10:24",
+      "time": "12-28 10:26",
       "window_open": true
     }
   },
@@ -41079,8 +41079,11 @@
           "atd": "2026-11-25 01:39"
         }
       ],
-      "stage": "印尼装货/在港",
+      "stage": "印尼港装货/停泊",
       "progress": 1,
+      "from_port": "",
+      "to_port": "",
+      "cur_port": "雅加达",
       "last_port_name": "雅加达(JAKARTA)",
       "last_atd": "在港/未离"
     },
@@ -41132,8 +41135,11 @@
           "atd": "2026-11-23 06:21"
         }
       ],
-      "stage": "海运在途",
+      "stage": "在途驶往国内",
       "progress": 3,
+      "from_port": "新加坡",
+      "to_port": "上海",
+      "cur_port": "",
       "last_port_name": "新加坡(SINGAPORE)",
       "last_atd": "2026-12-21 19:59"
     },
@@ -41185,8 +41191,11 @@
           "atd": "2026-10-16 21:21"
         }
       ],
-      "stage": "中转港停泊",
+      "stage": "中转港停泊/换船",
       "progress": 2,
+      "from_port": "",
+      "to_port": "",
+      "cur_port": "SGSIN",
       "last_port_name": "新加坡(SINGAPORE)",
       "last_atd": "2026-12-28 03:42"
     },
@@ -41238,8 +41247,11 @@
           "atd": "2026-11-29 05:46"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "宁波",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "宁波(NINGBO)",
       "last_atd": "2026-12-20 13:16"
     },
@@ -41291,8 +41303,11 @@
           "atd": "2026-12-04 14:29"
         }
       ],
-      "stage": "印尼装货/在港",
+      "stage": "印尼港装货/停泊",
       "progress": 1,
+      "from_port": "",
+      "to_port": "",
+      "cur_port": "雅加达",
       "last_port_name": "雅加达(JAKARTA)",
       "last_atd": "在港/未离"
     },
@@ -41344,8 +41359,11 @@
           "atd": "2026-11-25 15:52"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "广州南沙",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "广州南沙(NANSHA)",
       "last_atd": "2026-12-19 11:36"
     },
@@ -41397,8 +41415,11 @@
           "atd": "2026-12-03 14:08"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "大铲湾",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "大铲湾(DA CHAN BAY)",
       "last_atd": "2026-12-23 18:28"
     },
@@ -41450,8 +41471,11 @@
           "atd": "2026-11-29 01:16"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "中转/其他在航",
+      "progress": 2,
+      "from_port": "蒙德拉",
+      "to_port": "巴生西",
+      "cur_port": "",
       "last_port_name": "蒙德拉(MUNDRA)",
       "last_atd": "2026-12-25 14:31"
     },
@@ -41503,8 +41527,11 @@
           "atd": "2026-12-07 09:33"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "广州南沙",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "广州南沙(NANSHA)",
       "last_atd": "2026-12-24 15:02"
     },
@@ -41556,8 +41583,11 @@
           "atd": "2026-12-06 18:59"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "巴生",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "巴生(PORT KELANG)",
       "last_atd": "2026-12-27 06:59"
     },
@@ -41609,8 +41639,11 @@
           "atd": "2026-12-02 10:03"
         }
       ],
-      "stage": "已到国内港",
-      "progress": 4,
+      "stage": "印尼港装货/停泊",
+      "progress": 1,
+      "from_port": "",
+      "to_port": "",
+      "cur_port": "雅加达",
       "last_port_name": "蛇口(SHEKOU)",
       "last_atd": "2026-12-19 22:04"
     },
@@ -41662,8 +41695,11 @@
           "atd": "2026-12-10 14:08"
         }
       ],
-      "stage": "海运在途",
-      "progress": 3,
+      "stage": "赴印尼装货在途",
+      "progress": 1,
+      "from_port": "新加坡",
+      "to_port": "雅加达",
+      "cur_port": "",
       "last_port_name": "新加坡(SINGAPORE)",
       "last_atd": "2026-12-27 15:02"
     }
@@ -41705,11 +41741,12 @@
   },
   "seen_news_urls": [],
   "notified_eta_keys": [
-    "1138658:2026-12-29 11:00",
-    "9308405:2026-12-29 18:00",
     "9625281:2026-12-29 09:30",
-    "9322504:2026-12-29 10:00",
     "9926104:2026-12-29 15:00",
+    "9322504:2026-12-29 10:00",
+    "9308405:2026-12-29 18:00",
+    "1138658:2026-12-29 11:00",
+    "CN:9629093:2026-12-28 18:00",
     "9629093:2026-12-28 18:00"
   ],
   "last_notified": {
@@ -42428,6 +42465,12 @@
   "ship_eta_changes": [],
   "remind_history": [
     {
+      "time": "2026-12-28 10:26:21",
+      "lines": [
+        "赴国内船 48h 内到港倒计时：EVER LUNAR 预计 2026-12-28 18:00 抵 上海(SHANGHAI)"
+      ]
+    },
+    {
       "time": "2026-12-28 10:24:13",
       "lines": [
         "重点船 48h 内预计到港：SITC YUNCHENG（IMO 9926104）预计 2026-12-29 15:00 抵 雅加达(JAKARTA)（当前状态：在航（广州南沙 开往 雅加达））",
@@ -42445,6 +42488,14 @@
     }
   ],
   "run_log": [
+    {
+      "time": "2026-12-28 10:24:13",
+      "social_date": "2026-12-25",
+      "reminded": true,
+      "reasons_n": 3,
+      "deployed": true,
+      "remind_msg": "本机弹窗已发"
+    },
     {
       "time": "2026-12-28 10:07:25",
       "social_date": "2026-12-25",
@@ -42503,9 +42554,9 @@
     }
   ],
   "status": {
-    "last_check": "2026-12-28 10:24:13",
-    "last_deploy": "2026-12-28 10:07 commit de0be7a113 成功",
-    "last_remind": "2026-12-28 10:24 本机弹窗已发",
+    "last_check": "2026-12-28 10:26:21",
+    "last_deploy": "2026-12-28 10:24 commit aea5046071 成功",
+    "last_remind": "2026-12-28 10:26 本机弹窗已发",
     "source_freshness": {
       "social": {
         "label": "Mysteel 社库（周频）",
@@ -42552,8 +42603,8 @@
     "2026-11": 1519.38
   },
   "seen_article_urls": [
-    "https://news.metal.com/newscontent/AF3XYLUKBBHQ4YLKHX33QNIC75C6BB3C6VB2Y2Q-smm-analysis-indonesias-refined-tin-exports-in-august",
-    "https://news.metal.com/newscontent/SUDROZURXUJT624H7M6IOGTRKHGI4BSJJ7SIORY-gacc-chinas-nov-refined-tin-exports-up-132-yoy-breakdown-of-import-and-export-data"
+    "https://news.metal.com/newscontent/SUDROZURXUJT624H7M6IOGTRKHGI4BSJJ7SIORY-gacc-chinas-nov-refined-tin-exports-up-132-yoy-breakdown-of-import-and-export-data",
+    "https://news.metal.com/newscontent/AF3XYLUKBBHQ4YLKHX33QNIC75C6BB3C6VB2Y2Q-smm-analysis-indonesias-refined-tin-exports-in-august"
   ],
   "signals": {
     "level": "偏多验证窗口",
@@ -42590,7 +42641,7 @@
         "dom_est": 329415.0,
         "cost_est": 321708.0,
         "date": "2026-12-28",
-        "time": "12-28 10:24",
+        "time": "12-28 10:26",
         "window_open": true
       }
     },

@@ -275,7 +275,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261228102432"></script>
+<script src="data.js?v=20261228102629"></script>
 <script>
 const D = window.TIN_DATA;
 const LS_KEY = "tin_import_monitor_local_v1";
@@ -565,25 +565,29 @@ function renderProfitChart(){
 }
 
 function renderLogistics(){
-  const list=D.ais_watch||[];
-  const stages=["印尼装货/在港","中转港停泊","海运在途","已到国内港"];
-  const colors=["#d97706","#6b7280","#1d5fd6","#15803d"];
-  const softs=["#fff7e8","#f1f5f9","#eef4ff","#ecfdf3"];
+  const rawList=D.ais_watch||[];
+  const prio={"在途驶往国内":0,"印尼港装货/停泊":1,"中转港停泊/换船":2,"赴印尼装货在途":3,"已到国内港":4};
+  const list=rawList.slice().sort((a,b)=>(prio[a.stage]??9)-(prio[b.stage]??9));
+  const stages=["在途驶往国内","印尼港装货/停泊","中转港停泊/换船","赴印尼装货在途","已到国内港"];
+  const colors=["#1d5fd6","#d97706","#6b7280","#0d8a7b","#15803d"];
+  const softs=["#eef4ff","#fff7e8","#f1f5f9","#ecfdf5","#ecfdf3"];
   const counts={}; stages.forEach(s=>counts[s]=0);
-  list.forEach(v=>{ counts[v.stage]=(counts[v.stage]||0)+1; });
+  rawList.forEach(v=>{ counts[v.stage]=(counts[v.stage]||0)+1; });
   const descMap={
-    "印尼装货/在港":"船在雅加达等印尼港靠泊/装货（货量形成前段）",
-    "中转港停泊":"在新加坡/巴生等港换船或等泊",
-    "海运在途":"已离港在水上跑（看右侧目的港与ETA）",
-    "已到国内港":"已靠泊/抵达国内港口，进入卸船入库环节"
+    "在途驶往国内":"已开船直奔国内港，ETA 即国内到港窗口",
+    "印尼港装货/停泊":"正在雅加达等印尼码头装货/待发",
+    "中转港停泊/换船":"新加坡/巴生换母船或等泊中",
+    "赴印尼装货在途":"前置先行：正赶往印尼港准备装货",
+    "已到国内港":"已靠泊国内港，进入卸船入库环节"
   };
   document.getElementById("logStageCards").innerHTML=stages.map((s,i)=>`
     <div class="kpi" style="box-shadow:none;border:1px solid var(--line);background:${softs[i]}">
-      <div class="lbl">${s}</div>
-      <div class="big" style="color:${colors[i]}">${counts[s]||0} <span style="font-size:14px">艘</span></div>
-      <div class="sub">${descMap[s]}</div>
+      <div class="lbl" style="font-size:12px">${s}</div>
+      <div class="big" style="color:${colors[i]};font-size:24px">${counts[s]||0} <span style="font-size:14px">艘</span></div>
+      <div class="sub" style="font-size:11.5px">${descMap[s]}</div>
     </div>`).join("");
-  document.getElementById("logAisDesc").innerHTML = `共跟踪 <b>${list.length}</b> 艘重点船（含自动跟船与提单簿关联船）｜ 每次巡检全量重抓 AIS，与上一轮比对状态节点变化。`;
+  document.getElementById("logStageCards").style.gridTemplateColumns="repeat(5,1fr)";
+  document.getElementById("logAisDesc").innerHTML = `共跟踪 <b>${rawList.length}</b> 艘相关船（自动区分「发往国内」「在印尼装货」「赴印尼前置船」等方向，避免把去印尼空船当成到港船）｜ 每次全量重抓 AIS 并比对节点变化。`;
   const stepNames=["1 印尼装货","2 中转换船","3 海运在途","4 国内到港"];
   document.getElementById("logProgressList").innerHTML=list.map(v=>{
     const p=v.progress||2;
@@ -594,7 +598,7 @@ function renderLogistics(){
     }).join("");
     return `<div class="log-row">
       <div><b>${esc(v.name)}</b><div style="font-size:11px;color:var(--muted)">${esc(v.tag||"")}</div><div style="font-size:11px;color:var(--ink2);margin-top:2px">IMO ${esc(v.imo)}</div></div>
-      <div><div class="steps">${steps}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:5px">状态：${esc(v.status||"-")} ｜ 上一港：${esc(v.last_port_name||"-")} ${v.last_atd&&v.last_atd!=="在港/未离"?("离港 "+esc(v.last_atd.slice(5,16))):(v.last_atd?"("+esc(v.last_atd)+")":"")}</div></div>
+      <div><div class="steps">${steps}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:5px"><span class="badge ${v.stage==='在途驶往国内'?'b-blue':(v.stage==='印尼港装货/停泊'?'b-gold':(v.stage==='已到国内港'?'b-green':'b-grey'))}">${esc(v.stage||"")}</span> 状态：${esc(v.status||"-")}${v.stage==='赴印尼装货在途'?' <span style="color:var(--teal)">（去印尼装货的前置船，非到港船）</span>':''}</div></div>
       <div style="font-size:12px"><b>下一节点：${esc(v.dest||"—")}</b><div style="color:var(--ink2);margin-top:2px">预计到达：<b style="color:var(--blue)">${esc(v.eta_text||"—")}</b></div><div style="font-size:11px;color:var(--muted)">AIS时间 ${esc(v.pos_time||"-")}</div></div>
     </div>`;
   }).join("");
@@ -603,7 +607,7 @@ function renderLogistics(){
   if(evs.length){
     document.getElementById("logEventList").innerHTML=evs.slice(0,10).map(e=>`<li><b style="color:var(--navy)">${esc(e.time.slice(5,16))}</b> ｜ ${esc(e.text)}</li>`).join("");
   } else {
-    document.getElementById("logEventList").innerHTML=`<li>已建立物流基线（${esc(D.meta.asof)}）：当前 ${counts["印尼装货/在港"]} 艘印尼在港装货、${counts["中转港停泊"]} 艘中转停泊、${counts["海运在途"]} 艘海运在途、${counts["已到国内港"]} 艘已到国内港。</li><li>后续每 2 天巡检会自动与本轮比对，发生「离港启航 / 抵达国内靠泊 / 印尼港靠泊装货」节点切换时自动记入此列表并推送提醒。</li>`;
+    document.getElementById("logEventList").innerHTML=`<li>已建立精准物流基线（${esc(D.meta.asof)}）：在途驶往国内 ${counts["在途驶往国内"]} 艘、印尼在港装货 ${counts["印尼港装货/停泊"]} 艘、中转停泊换船 ${counts["中转港停泊/换船"]} 艘、赴印尼装货在途 ${counts["赴印尼装货在途"]} 艘、已到国内港 ${counts["已到国内港"]} 艘。</li><li>后续每 2 天全量巡检并自动比对：发生「发往国内启航 / 抵达国内港靠泊 / 抵达印尼港装货」三类核心节点切换时推送提醒；「赴印尼在途 / 中转换船」等前置动向只记入本列表不弹窗打扰。</li>`;
   }
 
   const ch=D.ship_eta_changes||[];
@@ -662,7 +666,7 @@ function renderAIS(){
       if(!isNaN(pm) && (now-pm)>48*3600*1000) lagBadge='<span class="badge b-gold">AIS>48h</span>';
       const lp=(v.last_ports||[]).slice(0,4).map(p=>`<div style="font-size:11.5px;color:var(--ink2)">${esc(p.port)}：靠 ${p.atb.slice(5,16)} / 离 ${String(p.atd).slice(5,16)}</div>`).join("");
       return `<tr>
-        <td><b>${esc(v.name)}</b><div><span class="tag badge b-grey">${esc(v.tag||"重点观察")}</span></div></td>
+        <td><b>${esc(v.name)}</b><div style="margin-top:2px"><span class="tag badge ${v.stage==='在途驶往国内'?'b-blue':(v.stage==='印尼港装货/停泊'?'b-gold':(v.stage==='已到国内港'?'b-green':'b-grey'))}">${esc(v.stage||v.tag||"重点观察")}</span></div></td>
         <td style="font-size:11.5px">IMO ${esc(v.imo)}<br>MMSI ${esc(v.mmsi||"-")}</td>
         <td>${badge}<div style="font-size:11.5px;color:var(--ink2);margin-top:3px">${esc(st)}</div>${v.stale_cache?'<span class="badge b-gold">用上次缓存</span>':''}</td>
         <td style="font-size:12px"><b>${esc(v.dest||"—")}</b><br><span style="color:var(--ink2)">${esc(v.eta_text||"—")}</span></td>
