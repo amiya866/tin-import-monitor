@@ -39138,9 +39138,9 @@
   },
   "seen_news_urls": [],
   "notified_eta_keys": [
-    "9629093:2026-12-28 18:00",
+    "9308405:2026-12-29 18:00",
     "1138658:2026-12-29 11:00",
-    "9308405:2026-12-29 18:00"
+    "9629093:2026-12-28 18:00"
   ],
   "last_notified": {
     "window_open": true,
@@ -39156,6 +39156,14 @@
     }
   ],
   "run_log": [
+    {
+      "time": "2026-12-28 10:05:19",
+      "social_date": "2026-12-25",
+      "reminded": false,
+      "reasons_n": 0,
+      "deployed": true,
+      "remind_msg": "未触发"
+    },
     {
       "time": "2026-12-28 10:02:29",
       "social_date": "2026-12-25",
@@ -39190,8 +39198,8 @@
     }
   ],
   "status": {
-    "last_check": "2026-12-28 10:05:19",
-    "last_deploy": "2026-12-28 10:02 commit 2f080787d8 成功",
+    "last_check": "2026-12-28 10:05:42",
+    "last_deploy": "2026-12-28 10:05 commit 4ea6dc549b 成功",
     "last_remind": "12-28 10:05 无新触发信号",
     "source_freshness": {
       "social": {
