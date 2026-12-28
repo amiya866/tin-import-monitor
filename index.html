@@ -66,6 +66,13 @@
   tr:last-child td{border-bottom:none}
   tbody tr:hover{background:#f8faff}
   tr.hl-row{background:#fffaf0}
+  .steps{display:flex;align-items:center;gap:3px}
+  .step{flex:1;text-align:center;font-size:11px;padding:3px 4px;border-radius:5px;background:#eef1f6;color:#8a95a8;white-space:nowrap}
+  .step.done{background:#d9f2e6;color:#15803d;font-weight:600}
+  .step.cur{background:var(--blue);color:#fff;font-weight:700}
+  .step-arr{color:#b6bfcc;font-size:11px}
+  .log-row{display:grid;grid-template-columns:240px 1fr 310px;gap:14px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fbfcfe}
+  @media(max-width:1024px){.log-row{grid-template-columns:1fr}}
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
   .b-green{background:var(--soft-green);color:var(--green)}
   .b-red{background:var(--soft-red);color:var(--red)}
@@ -102,6 +109,7 @@
     </div>
     <nav class="jumps">
       <a href="#overview">总览</a>
+      <a href="#logistics" style="color:var(--blue);font-weight:700">物流跟踪</a>
       <a href="#event">3,000吨事件</a>
       <a href="#monthly">月度官方量</a>
       <a href="#weekly">社库与盈亏</a>
@@ -122,6 +130,29 @@
     <div class="verdict-box" id="verdictBox"></div>
     <div class="kpi-grid" id="kpiGrid"></div>
   </section>
+
+  <div class="sec-hd" id="logistics">
+    <h2>物流重点跟踪看板（优先刷新 · 每 2 天全量一次）</h2>
+    <span class="sub">在印尼装货 / 中转换船 / 海运在途 / 已到国内港 四阶段分布 · 状态与船期变更自动比对</span>
+  </div>
+  <div class="card">
+    <div class="kpi-grid" id="logStageCards" style="margin-bottom:16px"></div>
+    <h3>重点跟踪船物流进度与下一节点（船名旁为关联标签）</h3>
+    <div class="desc" id="logAisDesc">进度条：① 印尼装货/在港 → ② 中转港停泊/换船 → ③ 海运在途 → ④ 已到国内港</div>
+    <div id="logProgressList"></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>最近物流状态变化事件（自动比对 AIS 快照）</h3>
+      <div class="desc">识别「在港装货 → 离港在途」「在途 → 靠泊国内」「中转离泊」等节点切换</div>
+      <ul class="log-list" id="logEventList"></ul>
+    </div>
+    <div class="card">
+      <h3>船期 ETD / ETA 调整记录（重点航线）</h3>
+      <div class="desc">对比上一轮抓取的运去哪船期，记录同一船名航次的开船/到港推迟或提前</div>
+      <div class="tbl-wrap"><table id="etaChangeTable"></table></div>
+    </div>
+  </div>
 
   <div class="sec-hd" id="event">
     <h2>重点批次事件跟踪（AETI 口径锚点）</h2>
@@ -185,8 +216,8 @@
   </div>
 
   <div class="sec-hd" id="ais">
-    <h2>重点船实时 AIS 与近次挂港</h2>
-    <span class="sub">固定跟踪雅加达循环班轮与中转干线船；维运网免登录数据，超 48h 未更新自动标“信号滞后”</span>
+    <h2>AIS 详细轨迹与近次挂港明细</h2>
+    <span class="sub">覆盖固定循环班轮与自动跟船（最多 12 艘）；维运网免登录数据，超 48h 未更新自动标“信号滞后”</span>
   </div>
   <div class="card">
     <div class="tbl-wrap"><table id="aisTable"></table></div>
@@ -223,8 +254,9 @@
     <div class="card">
       <h3>更新与提醒机制</h3>
       <ul class="ev-list">
-        <li><b>自动任务：</b><span id="schedText"></span>（Windows 计划任务 <code>TinImportMonitorDaily</code>，零窗口运行，电池可用+开机补跑）。</li>
-        <li><b>触发提醒条件（无事不打扰）：</b>① 新一期周度社库发布；② 月度「自印尼进口」官方新月份值公布或出现数据修订冲突；③ 现货进口盈亏窗口开启/关闭翻转；④ 重点 AIS 跟踪船预计 48 小时内抵港。</li>
+        <li><b>自动任务：</b><span id="schedText"></span>（Windows 计划任务 <code>TinImportMonitorDaily</code>，触发间隔 P2D=每2天，09:40，零窗口运行，电池可用+开机补跑）。</li>
+        <li><b>每轮全量更新范围：</b>月度海关自印尼进口/印尼出口原文扫描、社库/SHFE/LME、现货进口盈亏官方值 + 新浪实时行情滚动估算、4 条航线船期 ETD/ETA、最多 12 艘重点船 AIS 位置与挂港物流。</li>
+        <li><b>触发提醒条件（无事不打扰）：</b>① <b>物流节点变化：重点船离港进入海运在途、抵达国内港靠泊、或抵达印尼港装货；② 重点航线船期 ETD/ETA 推迟/提前</b>；③ 新一期周度社库发布；④ 月度「自印尼进口」新数据公布或修订冲突；⑤ 现货进口盈亏官方窗口开闭翻转。</li>
         <li><b>提醒通道：</b>默认发本机桌面弹窗（45 秒自动关闭）+ 写入 <code>reminders\</code> 本地存档。在 <code>~/.kimi-work/_feishu_webhook.txt</code> 或 <code>_bark_url.txt</code> 放入对应地址后，飞书 / Bark(iPhone) 自动同步启用。</li>
         <li><b>手动立即更新：</b><code>python D:\Kimi\tin-import-monitor\_tin_import_update.py</code>（只刷新本地 Excel 加 <code>--no-fetch</code>）。</li>
         <li><b>补充 Mysteel 终端指标：</b>若你在 Mysteel 终端拉到「锡锭到港 / 港口锡锭库存 / 保税库存」列加进 <code>Mysteel锡线下数据.xlsx</code>，可进一步把在途与入库衔接得更紧。</li>
@@ -243,7 +275,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261228100725"></script>
+<script src="data.js?v=20261228102432"></script>
 <script>
 const D = window.TIN_DATA;
 const LS_KEY = "tin_import_monitor_local_v1";
@@ -298,8 +330,8 @@ function renderHero(){
     <div class="kpi">
       <div class="lbl">前瞻指标：现货进口盈亏窗口</div>
       <div class="big" style="color:${prColor}">${pr.value===null||pr.value===undefined?"-":(pr.value>0?"+":"")+fmt(pr.value)} <span style="font-size:13px">元/吨</span></div>
-      <div class="sub">窗口状态：<b style="color:${prColor}">${pr.window_open?"开启（利于进口订货）":"关闭（抑制进口）"}</b> · 连续为正 ${pr.pos_streak||0} 天</div>
-      <div class="foot">20日均值 ${fmt(pr.avg20)} 元/吨（截至 ${esc(pr.date||"-")}）→ 领先后续1–2月发运</div>
+      <div class="sub">官方窗口：<b style="color:${prColor}">${pr.window_open?"开启":"关闭"}</b> · 连续为正 ${pr.pos_streak||0} 天${pr.live&&pr.live.profit!==undefined?` ｜ <b style="color:${pr.live.profit>0?'#15803d':'#d64545'}">实时估算 ${fmt(pr.live.profit)} 元/吨</b>`:""}</div>
+      <div class="foot">官方截至 ${esc(pr.date||"-")}（20日均 ${fmt(pr.avg20)}）${pr.live&&pr.live.shfe?`<br>实时滚动：沪锡 ${fmt(pr.live.shfe)} / 伦锡 $${fmt(pr.live.lme)} / 汇率 ${pr.live.fx}（${esc(pr.live.time)}）`:''}</div>
     </div>
     <div class="kpi">
       <div class="lbl">最近雅加达直航上海班</div>
@@ -502,13 +534,16 @@ function renderSeasonChart(){
 function renderProfitChart(){
   const all=(D.import_profit&&D.import_profit.daily)||[];
   const arr=all.slice(-160);
-  document.getElementById("profitDesc").innerHTML = `绿区 = 进口盈利（窗口打开，利好后续订货发运），红区 = 亏损倒挂。数据截至 <b>${esc(arr.length?arr[arr.length-1].date:"-")}</b>（Mysteel 线下表口径）。`;
-  const W=640,H=280,L=54,R=14,T=22,B=32, n=arr.length;
+  const lp=(D.import_profit||{}).live||{};
+  document.getElementById("profitDesc").innerHTML = `绿区 = 进口盈利（窗口打开），虚线延伸与金色菱形 = <b>实时滚动估算</b>（锚定 Mysteel 官方值+新浪实时沪锡/伦锡/汇率推算）。官方截至 ${esc(arr.length?arr[arr.length-1].date:"-")}，实时点 ${esc(lp.time||"-")}。`;
+  const W=640,H=280,L=54,R=22,T=24,B=32, n=arr.length;
   if(!n){ document.getElementById("chartProfit").innerHTML="<p>暂无数据</p>"; return; }
-  const vs=arr.map(x=>x.value);
+  const hasLive = lp.profit!==undefined && lp.profit!==null;
+  const totN = n + (hasLive?1:0);
+  const vs=arr.map(x=>x.value).concat(hasLive?[lp.profit]:[]);
   const maxV=Math.max(...vs,1000), minV=Math.min(...vs,-1000);
   const pad=(maxV-minV)*0.08, hi=maxV+pad, lo=minV-pad;
-  const x=i=> L+(W-L-R)*i/(n-1), y=v=> T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const x=i=> L+(W-L-R)*i/(totN-1), y=v=> T+(H-T-B)*(1-(v-lo)/(hi-lo));
   let d=arr.map((p,i)=>(i===0?"M":"L")+x(i).toFixed(1)+","+y(p.value).toFixed(1)).join(" ");
   const y0=y(0);
   let area=d+` L${x(n-1).toFixed(1)},${y0.toFixed(1)} L${x(0).toFixed(1)},${y0.toFixed(1)} Z`;
@@ -517,11 +552,63 @@ function renderProfitChart(){
   svg+=`<line x1="${L}" y1="${y0}" x2="${W-R}" y2="${y0}" stroke="#d64545" stroke-dasharray="4,3" stroke-width="1.2"/>`;
   [lo,0,hi].forEach(v=>{ if(v>=lo&&v<=hi) svg+=`<text x="${L-5}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#7b879b">${fmt(v)}</text>`; });
   svg+=`<path d="${d}" fill="none" stroke="#0d8a7b" stroke-width="1.8"/>`;
-  const last=arr[n-1];
-  svg+=`<circle cx="${x(n-1)}" cy="${y(last.value)}" r="3.5" fill="#c07a12"/><text x="${x(n-1)-4}" y="${y(last.value)-9}" text-anchor="end" font-size="11" font-weight="700" fill="#c07a12">${fmt(last.value)}</text>`;
-  [0,Math.floor(n/2),n-1].forEach(i=>{ svg+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#7b879b">${arr[i].date.slice(5)}</text>`; });
+  if(hasLive){
+    svg+=`<line x1="${x(n-1).toFixed(1)}" y1="${y(arr[n-1].value).toFixed(1)}" x2="${x(n).toFixed(1)}" y2="${y(lp.profit).toFixed(1)}" stroke="#c07a12" stroke-width="2.2" stroke-dasharray="4,3"/>`;
+    svg+=`<polygon points="${x(n)},${y(lp.profit)-6} ${x(n)+6},${y(lp.profit)} ${x(n)},${y(lp.profit)+6} ${x(n)-6},${y(lp.profit)}" fill="#c07a12"><title>实时滚动估算：${fmt(lp.profit)} 元/吨（${esc(lp.time||"")}）</title></polygon>`;
+    svg+=`<text x="${Math.min(x(n)+2,W-R-40).toFixed(1)}" y="${(y(lp.profit)-10).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#c07a12">${fmt(lp.profit)}</text>`;
+    svg+=`<text x="${x(n).toFixed(1)}" y="${H-10}" text-anchor="end" font-size="10" fill="#c07a12">实时</text>`;
+  }
+  svg+=`<circle cx="${x(n-1)}" cy="${y(arr[n-1].value)}" r="3" fill="#0d8a7b"/>`;
+  [0,Math.floor(n/2)].forEach(i=>{ svg+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#7b879b">${arr[i].date.slice(5)}</text>`; });
   svg+=`</svg>`;
   document.getElementById("chartProfit").innerHTML=svg;
+}
+
+function renderLogistics(){
+  const list=D.ais_watch||[];
+  const stages=["印尼装货/在港","中转港停泊","海运在途","已到国内港"];
+  const colors=["#d97706","#6b7280","#1d5fd6","#15803d"];
+  const softs=["#fff7e8","#f1f5f9","#eef4ff","#ecfdf3"];
+  const counts={}; stages.forEach(s=>counts[s]=0);
+  list.forEach(v=>{ counts[v.stage]=(counts[v.stage]||0)+1; });
+  const descMap={
+    "印尼装货/在港":"船在雅加达等印尼港靠泊/装货（货量形成前段）",
+    "中转港停泊":"在新加坡/巴生等港换船或等泊",
+    "海运在途":"已离港在水上跑（看右侧目的港与ETA）",
+    "已到国内港":"已靠泊/抵达国内港口，进入卸船入库环节"
+  };
+  document.getElementById("logStageCards").innerHTML=stages.map((s,i)=>`
+    <div class="kpi" style="box-shadow:none;border:1px solid var(--line);background:${softs[i]}">
+      <div class="lbl">${s}</div>
+      <div class="big" style="color:${colors[i]}">${counts[s]||0} <span style="font-size:14px">艘</span></div>
+      <div class="sub">${descMap[s]}</div>
+    </div>`).join("");
+  document.getElementById("logAisDesc").innerHTML = `共跟踪 <b>${list.length}</b> 艘重点船（含自动跟船与提单簿关联船）｜ 每次巡检全量重抓 AIS，与上一轮比对状态节点变化。`;
+  const stepNames=["1 印尼装货","2 中转换船","3 海运在途","4 国内到港"];
+  document.getElementById("logProgressList").innerHTML=list.map(v=>{
+    const p=v.progress||2;
+    const steps=stepNames.map((nm,idx)=>{
+      const n=idx+1;
+      const cls=n<p?"step done":(n===p?"step cur":"step");
+      return `${idx>0?'<span class="step-arr">›</span>':''}<div class="${cls}">${nm}</div>`;
+    }).join("");
+    return `<div class="log-row">
+      <div><b>${esc(v.name)}</b><div style="font-size:11px;color:var(--muted)">${esc(v.tag||"")}</div><div style="font-size:11px;color:var(--ink2);margin-top:2px">IMO ${esc(v.imo)}</div></div>
+      <div><div class="steps">${steps}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:5px">状态：${esc(v.status||"-")} ｜ 上一港：${esc(v.last_port_name||"-")} ${v.last_atd&&v.last_atd!=="在港/未离"?("离港 "+esc(v.last_atd.slice(5,16))):(v.last_atd?"("+esc(v.last_atd)+")":"")}</div></div>
+      <div style="font-size:12px"><b>下一节点：${esc(v.dest||"—")}</b><div style="color:var(--ink2);margin-top:2px">预计到达：<b style="color:var(--blue)">${esc(v.eta_text||"—")}</b></div><div style="font-size:11px;color:var(--muted)">AIS时间 ${esc(v.pos_time||"-")}</div></div>
+    </div>`;
+  }).join("");
+
+  const evs=D.logistics_events||[];
+  if(evs.length){
+    document.getElementById("logEventList").innerHTML=evs.slice(0,10).map(e=>`<li><b style="color:var(--navy)">${esc(e.time.slice(5,16))}</b> ｜ ${esc(e.text)}</li>`).join("");
+  } else {
+    document.getElementById("logEventList").innerHTML=`<li>已建立物流基线（${esc(D.meta.asof)}）：当前 ${counts["印尼装货/在港"]} 艘印尼在港装货、${counts["中转港停泊"]} 艘中转停泊、${counts["海运在途"]} 艘海运在途、${counts["已到国内港"]} 艘已到国内港。</li><li>后续每 2 天巡检会自动与本轮比对，发生「离港启航 / 抵达国内靠泊 / 印尼港靠泊装货」节点切换时自动记入此列表并推送提醒。</li>`;
+  }
+
+  const ch=D.ship_eta_changes||[];
+  document.getElementById("etaChangeTable").innerHTML=`<thead><tr><th>记录时间</th><th>船名/航次</th><th>航线</th><th>ETD 变化</th><th>ETA 变化</th></tr></thead><tbody>` +
+    (ch.length? ch.slice(0,12).map(c=>`<tr><td>${esc(c.time.slice(5,16))}</td><td><b>${esc(c.vessel)}</b><br>${esc(c.voyage)}</td><td>${esc(c.route)}</td><td>${esc(c.old_etd||"-")} → <b>${esc(c.new_etd||"-")}</b></td><td>${esc(c.old_eta||"-")} → <b style="color:${c.new_eta>c.old_eta?'#d64545':'#15803d'}">${esc(c.new_eta||"-")}</b></td></tr>`).join("") : `<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:18px">基线已记录，后续对比到 ETD/ETA 推迟或提前时在此逐班列出</td></tr>`) + `</tbody>`;
 }
 
 function renderStockTable(){
@@ -642,8 +729,9 @@ window.importBL=function(e){
 };
 
 function renderRunLog(){
-  document.getElementById("schedText").textContent=D.meta.schedule_desc||"每日 09:40 / 15:40";
-  document.getElementById("runLogList").innerHTML=(D.run_log||[]).slice(0,10).map(r=>`<li>${esc(r.time)} ｜ 社库期 ${esc(r.social_date||"-")} ｜ 云端部署 ${r.deployed?"成功":"未推/失败"} ｜ ${r.reminded?"触发提醒":"无新信号未打扰"}</li>`).join("") || "<li>首次建档中，后续巡检自动记录</li>";
+  document.getElementById("schedText").textContent=D.meta.schedule_desc||"每 2 天自动全量更新一次（09:40）";
+  const rh=(D.remind_history||[]).slice(0,3).map(h=>`<li style="color:#6b4b0b">【已推送 ${esc(h.time.slice(5,16))}】${h.lines.map(esc).join("；").slice(0,160)}</li>`).join("");
+  document.getElementById("runLogList").innerHTML=rh+(D.run_log||[]).slice(0,8).map(r=>`<li>${esc(r.time)} ｜ 社库期 ${esc(r.social_date||"-")} ｜ 云端部署 ${r.deployed?"成功":"未推/失败"} ｜ ${r.reminded?"触发提醒":"无新信号未打扰"}</li>`).join("") || "<li>首次建档中，后续巡检自动记录</li>";
 }
 
 renderFresh();
@@ -654,6 +742,7 @@ renderSeasonChart();
 renderProfitChart();
 renderStockTable();
 renderShips();
+renderLogistics();
 renderAIS();
 renderBL();
 renderRunLog();
