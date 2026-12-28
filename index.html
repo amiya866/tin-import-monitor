@@ -243,7 +243,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261228100229"></script>
+<script src="data.js?v=20261228100519"></script>
 <script>
 const D = window.TIN_DATA;
 const LS_KEY = "tin_import_monitor_local_v1";
@@ -269,7 +269,7 @@ function renderFresh(){
     const f = fs[k] || {label:k, date:"-", age:0, level:"grey"};
     return `<div class="f-box ${f.level}"><div class="k"><span class="dot ${f.level}"></span>${esc(f.label)}</div>
       <div class="v">数据期：${esc(f.date)}</div>
-      <div class="s">${f.age>=300?"等待源发布":("距今约 "+f.age+" 天")}${f.level==="green"?" · 新鲜":(f.level==="yellow"?" · 留意滞后":" · 滞后/未发布")}</div></div>`;
+      <div class="s">${f.unit==="月" ? (f.age<=0?"已到最新公布月":("晚 "+f.age+" 个月未公布")) : (f.age>=300?"等待源发布":("距今约 "+f.age+" 天"))} · ${f.level==="green"?"正常":(f.level==="yellow"?"关注延迟":"滞后/待发布")}</div></div>`;
   }).join("");
 }
 
@@ -464,7 +464,7 @@ function renderSeasonChart(){
   const colors={"2026":"#102a4c","2025":"#d97706","2024":"#0d8a7b","2023":"#8b9bb4","2022":"#c4ccd9","2021":"#dde3ec"};
   document.getElementById("seasonLegend").innerHTML=ys.map(y=>`<button class="tab ${hiddenYears[y]?'':'active'}" style="${y==='2026'?'background:#102a4c;color:#fff;':''}" onclick="toggleYear('${y}')">${y}年</button>`).join("");
 
-  const W=640,H=280,L=48,R=46,T=24,B=32;
+  const W=640,H=280,L=48,R=96,T=24,B=32;
   const vals=[];
   ys.forEach(y=>{ if(!hiddenYears[y]) Object.values(years[y]).forEach(v=>vals.push(v)); });
   const maxV=niceMax(Math.max(...vals,1000)), minV=Math.max(0, Math.floor(Math.min(...vals,2000)/1000)*1000 - 500);
@@ -476,6 +476,7 @@ function renderSeasonChart(){
     svg+=`<line x1="${L}" y1="${y(val)}" x2="${W-R}" y2="${y(val)}" stroke="#edf0f5"/><text x="${L-5}" y="${y(val)+4}" text-anchor="end" font-size="10" fill="#7b879b">${fmt(val)}</text>`;
   }
   // 2025 同比参考均值虚线（同年同周）
+  const endLabels=[];
   ys.forEach(yr=>{
     if(hiddenYears[yr]) return;
     const isCur=yr==="2026";
@@ -485,7 +486,13 @@ function renderSeasonChart(){
     let d=wks.map((w,i)=>(i===0?"M":"L")+x(w).toFixed(1)+","+y(years[yr][w]).toFixed(1)).join(" ");
     svg+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${isCur?3.2:(yr==='2025'?2.1:1.4)}" ${yr==='2025'?'stroke-dasharray="5,3"':''} opacity="${isCur?1:0.85}"/>`;
     const lw=wks[wks.length-1], lv=years[yr][lw];
-    svg+=`<text x="${Math.min(W-R+4,x(lw)+3).toFixed(1)}" y="${(y(lv)+4).toFixed(1)}" font-size="${isCur?11:10}" font-weight="${isCur?'700':'400'}" fill="${col}">${yr==='2026'||yr==='2025'?yr+" "+fmt(lv):yr.slice(2)}</text>`;
+    endLabels.push({yr, col, y0:y(lv), y:y(lv), isCur, txt:(isCur?yr+" ":"’"+yr.slice(2)+" ")+fmt(lv)});
+  });
+  endLabels.sort((a,b)=>a.y-b.y);
+  for(let i=1;i<endLabels.length;i++){ if(endLabels[i].y < endLabels[i-1].y+13) endLabels[i].y = endLabels[i-1].y+13; }
+  endLabels.forEach(e=>{
+    svg+=`<line x1="${(W-R).toFixed(1)}" y1="${e.y0.toFixed(1)}" x2="${(W-R+4).toFixed(1)}" y2="${e.y.toFixed(1)}" stroke="${e.col}" stroke-width="0.8"/>`;
+    svg+=`<text x="${(W-R+6).toFixed(1)}" y="${(e.y+3.5).toFixed(1)}" font-size="${e.isCur?11:10}" font-weight="${e.isCur?'700':'400'}" fill="${e.col}">${esc(e.txt)}</text>`;
   });
   [1,5,10,15,20,25,30,35,40,45,52].forEach(w=>{ svg+=`<text x="${x(w)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#7b879b">W${w}</text>`; });
   svg+=`</svg>`;
